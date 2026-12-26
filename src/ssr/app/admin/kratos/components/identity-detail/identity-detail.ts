@@ -118,6 +118,8 @@ export class IdentityDetail {
 
     protected readonly busy = signal(false);
     protected readonly saved = signal(false);
+    /** Address the recovery email was sent to */
+    protected readonly sentTo = signal<string | undefined>(undefined);
     protected readonly error = signal<string | undefined>(undefined);
 
     /** Runs an action showing its error, only one at a time */
@@ -128,6 +130,7 @@ export class IdentityDetail {
 
         this.busy.set(true);
         this.saved.set(false);
+        this.sentTo.set(undefined);
         this.error.set(undefined);
 
         try {
@@ -158,6 +161,13 @@ export class IdentityDetail {
             // A deactivated identity loses its sessions
             this.sessionsResource.reload();
             this.saved.set(true);
+        });
+    }
+
+    protected async sendRecovery() {
+        await this.run(async () => {
+            const { email } = await this.authApi.admin.kratos.identities.sendRecoveryEmail(this.identityId());
+            this.sentTo.set(email);
         });
     }
 

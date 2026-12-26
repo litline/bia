@@ -5,7 +5,11 @@ import { getOryError } from '@mocks/ory.mock';
 import { getRequest } from '@mocks/request.mock';
 import { getResponse } from '@mocks/response.mock';
 
-import { IIdentityRecoveryCodeController, IIdentitySessionsController } from '../interfaces';
+import {
+    IIdentityRecoveryCodeController,
+    IIdentityRecoveryEmailController,
+    IIdentitySessionsController,
+} from '../interfaces';
 
 import { IdentityController } from './identity.controller';
 
@@ -15,6 +19,7 @@ describe('IdentityController', () => {
     const controller = new IdentityController(
         identityService,
         {} as IIdentityRecoveryCodeController,
+        {} as IIdentityRecoveryEmailController,
         {} as IIdentitySessionsController,
         validateTarget,
         getOryErrorService(),

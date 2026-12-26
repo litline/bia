@@ -305,7 +305,9 @@
             "saved": "Changes saved.",
             "access": "Access",
             "recovery": "Create recovery code",
-            "recovery_hint": "Creates a one-time code so the user can choose a new password.",
+            "recovery_email": "Send recovery email",
+            "recovery_hint": "The user gets a one-time code to sign in again and choose a new password. If they can not read their email, create the code and give it to them yourself.",
+            "recovery_sent": "Recovery email sent to {{email}}.",
             "sessions": "Sessions",
             "revoke_all": "Close all",
             "revoke_all_confirm": "Every session of {{name}} will be closed. They will have to sign in again.",
@@ -325,7 +327,7 @@
             "title": "Create identity",
             "schema": "Schema",
             "submit": "Create identity",
-            "hint": "It is created without a password. Then create a recovery code so the user chooses their own."
+            "hint": "It is created without a password. Then send a recovery email so the user chooses their own."
         },
         "recovery": {
             "title": "Recovery code",

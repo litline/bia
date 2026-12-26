@@ -8,6 +8,7 @@ import { KratosTokens } from '../../kratos.tokens';
 
 import { EFlowType } from '../enums/flow-type.enum';
 import { toFlow } from '../functions/to-flow.function';
+import { withoutResend } from '../functions/without-resend.function';
 import { IFlowService } from '../interfaces/flow.service.interface';
 
 /** Query params Kratos understands when a flow starts. Kratos validates return_to with its allowed_return_urls */
@@ -32,7 +33,7 @@ export class FlowService implements IFlowService {
                 return toFlow(await this.frontendApi.getRegistrationFlow(request));
 
             case EFlowType.RECOVERY:
-                return toFlow(await this.frontendApi.getRecoveryFlow(request));
+                return toFlow(withoutResend(await this.frontendApi.getRecoveryFlow(request)));
 
             case EFlowType.VERIFICATION:
                 return toFlow(await this.frontendApi.getVerificationFlow(request));

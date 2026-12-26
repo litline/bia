@@ -20,6 +20,7 @@ export function getAuthApi() {
                     update: vi.fn(),
                     delete: vi.fn(),
                     createRecoveryCode: vi.fn(),
+                    sendRecoveryEmail: vi.fn(),
                     sessions: vi.fn(),
                     revokeSessions: vi.fn(),
                 },

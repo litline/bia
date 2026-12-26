@@ -10,6 +10,7 @@ export type AuditAction =
     | 'identity.create'
     | 'identity.delete'
     | 'identity.recovery_code'
+    | 'identity.recovery_email'
     | 'identity.update'
     | 'identity.view'
     | 'key.create'

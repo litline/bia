@@ -121,6 +121,10 @@ describe('BiaApiClient', () => {
                 'POST /api/admin/kratos/identities/id/recovery-code',
                 (api) => api.admin.kratos.identities.createRecoveryCode('id'),
             ],
+            [
+                'POST /api/admin/kratos/identities/id/recovery-email',
+                (api) => api.admin.kratos.identities.sendRecoveryEmail('id'),
+            ],
             ['GET /api/admin/kratos/identities/id/sessions', (api) => api.admin.kratos.identities.sessions('id')],
             [
                 'DELETE /api/admin/kratos/identities/id/sessions',

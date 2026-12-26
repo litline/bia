@@ -1,0 +1,50 @@
+{
+    "parameters": [
+        {
+            "name": "identityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "format": "uuid"
+            }
+        }
+    ],
+    "post": {
+        "tags": ["Identities"],
+        "operationId": "sendRecoveryEmail",
+        "summary": "Send the user an email with a one-time code to set new credentials",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "responses": {
+            "201": {
+                "description": "Email sent",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "../models/recovery-email.model.json"
+                        }
+                    }
+                }
+            },
+            "400": {
+                "$ref": "../../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../../common/responses/not-found.response.json"
+            },
+            "500": {
+                "$ref": "../../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

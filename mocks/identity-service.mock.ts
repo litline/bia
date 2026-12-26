@@ -8,5 +8,6 @@ export function getIdentityService() {
         update: vi.fn(),
         delete: vi.fn(),
         recoveryCode: vi.fn(),
+        recoveryEmail: vi.fn(),
     };
 }

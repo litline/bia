@@ -43,7 +43,7 @@ Written when it is known how the action ended, whatever `LOG_LEVEL` says:
 
 | Area                 | Actions                                                                                                                |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Identities           | `identity.view`, `identity.create`, `identity.update`, `identity.delete`, `identity.recovery_code`                     |
+| Identities           | `identity.view`, `identity.create`, `identity.update`, `identity.delete`, `identity.recovery_code`, `identity.recovery_email` |
 | Sessions             | `session.list`, `session.revoke`, `session.revoke_all` (those of an identity)                                          |
 | Messages             | `message.list`                                                                                                         |
 | OAuth2 clients       | `client.create`, `client.update`, `client.delete`, `client.rotate_secret`, `client.revoke_tokens`                      |

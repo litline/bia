@@ -24,6 +24,7 @@ import type { MeSessions } from '../types/me-sessions.type';
 import type { MessagePage } from '../types/kratos/message-page.type';
 import type { MessagesQuery } from '../types/kratos/messages-query.type';
 import type { RecoveryCode } from '../types/kratos/recovery-code.type';
+import type { RecoveryEmail } from '../types/kratos/recovery-email.type';
 import type { SessionPage } from '../types/kratos/session-page.type';
 import type { SessionsQuery } from '../types/kratos/sessions-query.type';
 
@@ -195,6 +196,12 @@ export class BiaApiClient {
                 createRecoveryCode: (identityId: string) =>
                     this.unwrap<RecoveryCode>(
                         this.client.POST('/api/admin/kratos/identities/{identityId}/recovery-code', {
+                            params: { path: { identityId } },
+                        }),
+                    ),
+                sendRecoveryEmail: (identityId: string) =>
+                    this.unwrap<RecoveryEmail>(
+                        this.client.POST('/api/admin/kratos/identities/{identityId}/recovery-email', {
                             params: { path: { identityId } },
                         }),
                     ),

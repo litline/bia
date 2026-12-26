@@ -130,10 +130,10 @@
 <ol class="pasos">
 <li><p>Pulsa <span class="ruta">Crear identidad</span> y rellena sus datos. Con el esquema de ejemplo son correo, usuario, nombre y apellidos; el usuario admite de 3 a 32 letras sin acento, números, punto, guion y guion bajo.</p>
 <figure><a href="img/kratos-crear.webp"><img src="img/kratos-crear.webp" alt="Formulario Crear identidad con correo, usuario, nombre y apellidos" loading="lazy" width="2360" height="1520"></a></figure></li>
-<li><p>La cuenta nace <strong>sin contraseña</strong>. En su ficha, pestaña <span class="ruta">Cuenta</span>, pulsa <span class="ruta">Generar código de recuperación</span>. Solo pueden los administradores.</p>
+<li><p>La cuenta nace <strong>sin contraseña</strong>. En su ficha, pestaña <span class="ruta">Cuenta</span>, pulsa <span class="ruta">Enviar correo de recuperación</span>. Solo pueden los administradores.</p></li>
+<li><p>La persona recibe un código y un botón para introducirlo. Vale una hora y una sola vez. Si no puede leer su correo, pulsa <span class="ruta">Generar código de recuperación</span> y envíale tú el enlace y el código, a ser posible por canales distintos.</p>
 <figure><a href="img/kratos-codigo-recuperacion.webp"><img src="img/kratos-codigo-recuperacion.webp" alt="Ventana con el código y el enlace de recuperación, difuminados" loading="lazy" width="2360" height="1520"></a></figure></li>
-<li><p>Envía el enlace y el código a la persona, a ser posible por canales distintos. Valen una hora y una sola vez.</p></li>
-<li><p>Al abrirlo elige su contraseña. Pídele que active ya el <a href="#segundo-factor">segundo factor</a>.</p></li>
+<li><p>Al introducirlo elige su contraseña. Pídele que active ya el <a href="#segundo-factor">segundo factor</a>.</p></li>
 <li><p>Por último, dale lo que necesite: <a href="keto.html#persona-empresa">su empresa o equipo</a> en Keto y, si va a usar herramientas de terminal, <a href="hydra.html#credencial">una credencial propia</a> en Hydra. Si va a ayudar a administrar Bia, dale <a href="keto.html#accesos-persona">solo sus secciones</a>.</p></li>
 </ol>
 <p>Una cuenta recién creada no puede hacer nada en especial. Sin permisos en Keto, solo gestiona su propio perfil.</p>
@@ -300,7 +300,7 @@ curl -s "http://127.0.0.1:4466/relation-tuples?subject_id=$ID"</pre>
 <li><p>Apaga <span class="ruta">Identidad activa</span> y revoca todas sus aplicaciones, como en la baja.</p></li>
 <li><p>Mira en <span class="ruta">Usuarios › Sesiones</span> desde qué dispositivos entró, y en <span class="ruta">Permisos directos</span> si tiene algo que no reconoces. Si es administrador o <a href="keto.html#accesos-responsable">responsable de una sección</a>, revisa también a quién ha dado acceso en <span class="ruta">Bia › Accesos</span>, los clientes de Hydra, los emisores de confianza y las tuplas de Keto: pudo crear otros accesos.</p></li>
 <li><p>Habla con la persona por otro canal. Comprueba que el correo de su ficha sigue siendo el suyo.</p></li>
-<li><p>Cierra todas sus sesiones, activa la cuenta y genera un código de recuperación. <strong>Cambiar la contraseña no cierra las sesiones abiertas</strong>: por eso se cierran antes.</p></li>
+<li><p>Cierra todas sus sesiones, activa la cuenta y envíale un correo de recuperación. <strong>Cambiar la contraseña no cierra las sesiones abiertas</strong>: por eso se cierran antes.</p></li>
 <li><p>Que revise en su cuenta los métodos de acceso y borre passkeys, llaves, cuentas vinculadas o apps que no sean suyas.</p></li>
 </ol>
 </section>
@@ -317,6 +317,7 @@ curl -s "http://127.0.0.1:4466/relation-tuples?subject_id=$ID"</pre>
 <tr><td>No aparece</td><td>No se pidió, o no hay ninguna cuenta con ese correo</td></tr>
 </tbody></table></div>
 <p>Si se envían pero acaban en spam, revisa los registros SPF, DKIM y DMARC del dominio de <code>from_address</code>. Los textos se cambian con <code>courier.templates</code>.</p>
+<p>El correo que envía un administrador necesita una plantilla con el enlace a la pantalla del código: la de Kratos solo trae el código. Tienes una lista en <a href="https://github.com/litline/bia/tree/main/ory/courier"><code>ory/courier</code></a>.</p>
 </section>
 
 <h2 id="desarrollo">Para quien desarrolla</h2>

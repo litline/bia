@@ -31,6 +31,7 @@ export function getKratosSession(overrides: Partial<Session> = {}): Session {
 export function getKratosFlow(ui: Partial<UiContainer> = {}) {
     return {
         id: FLOW_ID,
+        request_url: 'http://kratos/self-service/login/browser',
         ui: { action: 'http://kratos/self-service/login', method: 'POST', nodes: [], ...ui },
     };
 }

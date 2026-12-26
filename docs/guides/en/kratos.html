@@ -131,10 +131,10 @@
 <ol class="pasos">
 <li><p>Click <span class="ruta">Create identity</span> and fill in their data. With the example schema that means email, username, first and last name; the username takes 3 to 32 unaccented letters, numbers, dots, hyphens and underscores.</p>
 <figure><a href="img/kratos-create.webp"><img src="img/kratos-create.webp" alt="Create identity form with email, username, first and last name" loading="lazy" width="2360" height="1520"></a></figure></li>
-<li><p>The account starts <strong>without a password</strong>. In its record, on the <span class="ruta">Account</span> tab, click <span class="ruta">Create recovery code</span>. Only administrators can.</p>
+<li><p>The account starts <strong>without a password</strong>. In its record, on the <span class="ruta">Account</span> tab, click <span class="ruta">Send recovery email</span>. Only administrators can.</p></li>
+<li><p>The person gets a code and a button to enter it. It is valid for one hour and can be used once. If they cannot read their email, click <span class="ruta">Create recovery code</span> and send them the link and the code yourself, ideally through different channels.</p>
 <figure><a href="img/kratos-recovery-code.webp"><img src="img/kratos-recovery-code.webp" alt="Dialog with the recovery code and link, both blurred" loading="lazy" width="2360" height="1520"></a></figure></li>
-<li><p>Send the link and the code to the person, ideally through different channels. They are valid for one hour and can be used once.</p></li>
-<li><p>When they open it, they choose their password. Ask them to turn on the <a href="#second-factor">second factor</a> right away.</p></li>
+<li><p>After entering it, they choose their password. Ask them to turn on the <a href="#second-factor">second factor</a> right away.</p></li>
 <li><p>Finally, give them what they need: <a href="keto.html#person-company">their company or team</a> in Keto and, if they will use command-line tools, <a href="hydra.html#credential">a credential of their own</a> in Hydra. If they will help administer Bia, give them <a href="keto.html#access-person">only their sections</a>.</p></li>
 </ol>
 <p>A newly created account cannot do anything special. Without permissions in Keto, it only manages its own profile.</p>
@@ -312,7 +312,7 @@ curl -s "http://127.0.0.1:4466/relation-tuples?subject_id=$ID"</pre>
 <li><p>Turn off <span class="ruta">Active identity</span> and revoke all their applications, as in offboarding.</p></li>
 <li><p>Look in <span class="ruta">Users › Sessions</span> at which devices they signed in from, and in <span class="ruta">Direct permissions</span> for anything you do not recognize. If they are an administrator or <a href="keto.html#access-responsible">responsible for a section</a>, also review who they gave access to in <span class="ruta">Bia › Access</span>, the Hydra clients, the trusted issuers and the Keto tuples: other ways in may have been created.</p></li>
 <li><p>Talk to the person through another channel. Check that the email in their record is still theirs.</p></li>
-<li><p>Close all their sessions, activate the account and create a recovery code. <strong>Changing the password does not close open sessions</strong>: that is why they are closed first.</p></li>
+<li><p>Close all their sessions, activate the account and send a recovery email. <strong>Changing the password does not close open sessions</strong>: that is why they are closed first.</p></li>
 <li><p>Have them review the sign-in methods in their account and delete any passkeys, keys, linked accounts or apps that are not theirs.</p></li>
 </ol>
 </section>
@@ -330,6 +330,7 @@ curl -s "http://127.0.0.1:4466/relation-tuples?subject_id=$ID"</pre>
 <tr><td>Not listed</td><td>It was not requested, or no account has that email</td></tr>
 </tbody></table></div>
 <p>If they are sent but end up in spam, check the SPF, DKIM and DMARC records of the <code>from_address</code> domain. The texts are changed with <code>courier.templates</code>.</p>
+<p>The email an administrator sends needs a template with the link to the screen of the code: the one of Kratos only has the code. There is one ready in <a href="https://github.com/litline/bia/tree/main/ory/courier"><code>ory/courier</code></a>.</p>
 </section>
 
 

@@ -1,6 +1,6 @@
-import { IdentityApi } from '@ory/kratos-client-fetch';
+import { FrontendApi, IdentityApi } from '@ory/kratos-client-fetch';
 
-import { getKratosIdentity, getRawResponse, IDENTITY_ID } from '@mocks/ory.mock';
+import { FLOW_ID, getKratosFlow, getKratosIdentity, getOryError, getRawResponse, IDENTITY_ID } from '@mocks/ory.mock';
 
 import { IdentityService } from './identity.service';
 
@@ -13,7 +13,14 @@ describe('IdentityService', () => {
         deleteIdentity: vi.fn(),
         createRecoveryCodeForIdentity: vi.fn(),
     };
-    const service = new IdentityService(identityApi as unknown as IdentityApi);
+    const frontendApi = {
+        createBrowserRecoveryFlowRaw: vi.fn(),
+        updateRecoveryFlow: vi.fn(),
+    };
+    const service = new IdentityService(
+        identityApi as unknown as IdentityApi,
+        frontendApi as unknown as FrontendApi,
+    );
 
     describe('IdentityService list', () => {
         it('should not filter without search', async () => {
@@ -108,6 +115,81 @@ describe('IdentityService', () => {
                 code: '123456',
                 link: 'http://localhost:4200/recovery?flow=1',
                 expiresAt: '2026-01-01T10:00:00.000Z',
+            });
+        });
+    });
+
+    describe('IdentityService recoveryEmail', () => {
+        const recovery_addresses = [
+            { value: '+34600000000', via: 'sms' },
+            { value: 'ada@example.com', via: 'email' },
+        ] as never;
+
+        beforeEach(() => {
+            const headers = new Headers();
+            headers.append('set-cookie', 'csrf_token_1=secret=; Path=/; HttpOnly');
+            headers.append('set-cookie', 'other=1; Path=/');
+            const nodes = [
+                { attributes: { node_type: 'input', name: 'email' } },
+                { attributes: { node_type: 'input', name: 'csrf_token', value: 'token' } },
+            ] as never;
+
+            identityApi.createRecoveryCodeForIdentity.mockReset().mockResolvedValue({
+                recovery_code: '123456',
+                recovery_link: `http://localhost:4200/recovery?flow=${FLOW_ID}`,
+            });
+            frontendApi.createBrowserRecoveryFlowRaw.mockResolvedValue({
+                raw: new Response(null, { headers }),
+                value: async () => getKratosFlow({ nodes }),
+            });
+            frontendApi.updateRecoveryFlow.mockReset().mockResolvedValue(getKratosFlow());
+        });
+
+        it('should send nothing to an identity without email', async () => {
+            identityApi.getIdentity.mockResolvedValue(getKratosIdentity());
+
+            expect(await service.recoveryEmail(IDENTITY_ID, 'es')).toBeUndefined();
+            expect(identityApi.createRecoveryCodeForIdentity).not.toHaveBeenCalled();
+            expect(frontendApi.updateRecoveryFlow).not.toHaveBeenCalled();
+        });
+
+        it('should fail when Kratos does not send it', async () => {
+            const error = getOryError(500);
+            identityApi.getIdentity.mockResolvedValue(getKratosIdentity({ recovery_addresses }));
+            frontendApi.updateRecoveryFlow.mockRejectedValue(error);
+
+            await expect(service.recoveryEmail(IDENTITY_ID, 'es')).rejects.toBe(error);
+        });
+
+        it('should ask for another code in the flow of the administration', async () => {
+            identityApi.getIdentity.mockResolvedValue(getKratosIdentity({ recovery_addresses }));
+
+            const recoveryEmail = await service.recoveryEmail(IDENTITY_ID, 'en');
+
+            expect(recoveryEmail).toStrictEqual({ email: 'ada@example.com' });
+            expect(frontendApi.updateRecoveryFlow).toHaveBeenCalledWith(
+                {
+                    flow: FLOW_ID,
+                    cookie: 'csrf_token_1=secret=; other=1',
+                    updateRecoveryFlowBody: {
+                        method: 'code',
+                        email: 'ada@example.com',
+                        csrf_token: 'token',
+                        transient_payload: { flow: FLOW_ID, lang: 'en' },
+                    },
+                },
+                expect.any(Function),
+            );
+        });
+
+        it('should ask Kratos for data and not for redirects', async () => {
+            identityApi.getIdentity.mockResolvedValue(getKratosIdentity({ recovery_addresses }));
+
+            await service.recoveryEmail(IDENTITY_ID, 'es');
+
+            const [, asJson] = frontendApi.updateRecoveryFlow.mock.calls[0];
+            expect(await asJson({ init: { headers: { Cookie: 'a=1' } } })).toStrictEqual({
+                headers: { Cookie: 'a=1', Accept: 'application/json' },
             });
         });
     });

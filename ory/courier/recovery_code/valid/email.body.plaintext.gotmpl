@@ -1,0 +1,13 @@
+{{- /*
+  When an administrator sends it, Bia says the flow and the language in the transient payload: the link opens the screen
+  to enter the code. Anyone can write in that payload, so only what looks like a flow is used, never an address.
+*/ -}}
+{{- $en := or (regexMatch "[?&]lang=en(&|$)" .RequestURL) (eq (toString .TransientPayload.lang) "en") -}}
+{{- $flow := regexFind "^[0-9a-f-]{36}$" (toString .TransientPayload.flow) -}}
+{{ if $en }}Enter this code to get back into your account:{{ else }}Introduce este código para volver a entrar en tu cuenta:{{ end }}
+
+    {{ .RecoveryCode }}
+
+{{ if $flow }}{{ if $en }}Enter the code{{ else }}Introducir el código{{ end }}: http://localhost:4200/recovery?flow={{ $flow }}
+
+{{ end }}{{ if $en }}Valid for {{ .ExpiresInMinutes }} minutes. If you did not ask for it, ignore this email.{{ else }}Válido durante {{ .ExpiresInMinutes }} minutos. Si no lo has pedido tú, ignora este correo.{{ end }}

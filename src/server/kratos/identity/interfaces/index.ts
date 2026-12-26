@@ -1,6 +1,7 @@
 import { IIdentitiesController } from './identities.controller.interface';
 import { IIdentityListRequest } from './identity-list-request.interface';
 import { IIdentityRecoveryCodeController } from './identity-recovery-code.controller.interface';
+import { IIdentityRecoveryEmailController } from './identity-recovery-email.controller.interface';
 import { IIdentitySessionsController } from './identity-sessions.controller.interface';
 import { IIdentityController } from './identity.controller.interface';
 import { IIdentityService } from './identity.service.interface';
@@ -10,6 +11,7 @@ export {
     IIdentityController,
     IIdentityListRequest,
     IIdentityRecoveryCodeController,
+    IIdentityRecoveryEmailController,
     IIdentityService,
     IIdentitySessionsController,
 };

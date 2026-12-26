@@ -68,3 +68,18 @@ In `xuty-dev` (`~/Documentos/dev/infra/xuty-dev`), with the image `xutyxd/bia:<v
     ```
 
     `keto-write` only accepts pods with `keto-write-access: "true"`; a port-forward reaches the pod through the kubelet, which NetworkPolicies usually do not filter.
+6. **The recovery email of the administration**: "Send recovery email" uses the `courier` of Kratos, so Bia needs no SMTP. The template of Kratos only has the code, and the user also needs the link to the screen where it is entered. Bia sends what the template needs in `.TransientPayload`: `flow` and `lang`. Without this change the email arrives with a code and nowhere to enter it. In `identity/kratos/courier/recovery_code.gotmpl`:
+
+    ```gotemplate
+    {{- $en := or (regexMatch "[?&]lang=en(&|$)" .RequestURL) (eq (toString .TransientPayload.lang) "en") -}}
+    {{- $flow := regexFind "^[0-9a-f-]{36}$" (toString .TransientPayload.flow) -}}
+    ```
+
+    and, in the `dict` of the email:
+
+    ```gotemplate
+      "url"     (ternary (printf "https://auth.${LITLINE_DOMAIN}/recovery?flow=%s" $flow) "" (ne $flow ""))
+      "button"  (ternary "Enter the code" "Introducir el código" $en)
+    ```
+
+    Anyone can write in the transient payload of a public flow: take only the id of the flow from it, with its shape checked, and never a whole address. `ory/courier` has the one used locally.

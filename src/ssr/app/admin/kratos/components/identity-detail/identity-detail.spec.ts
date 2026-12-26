@@ -107,6 +107,28 @@ describe('IdentityDetail', () => {
         });
     });
 
+    describe('IdentityDetail sendRecovery', () => {
+        it('should show why it can not be sent', async () => {
+            identities.sendRecoveryEmail.mockRejectedValue(new BiaApiError(500));
+            await render();
+
+            await click('Enviar correo de recuperación');
+
+            expect(element.querySelector('[role=alert]')).not.toBeNull();
+            expect(element.querySelector('[role=status]')).toBeNull();
+        });
+
+        it('should say who it was sent to', async () => {
+            identities.sendRecoveryEmail.mockResolvedValue({ email: 'ada@example.com' });
+            await render();
+
+            await click('Enviar correo de recuperación');
+
+            expect(identities.sendRecoveryEmail).toHaveBeenCalledWith('identity-id');
+            expect(element.querySelector('[role=status]')?.textContent).toContain('enviado a ada@example.com');
+        });
+    });
+
     describe('IdentityDetail recover', () => {
         it('should show the code', async () => {
             const open = vi.spyOn(TestBed.inject(LlDialog), 'open').mockReturnValue({} as never);
@@ -172,13 +194,14 @@ describe('IdentityDetail', () => {
             expect(element.querySelector('button[ll-button]')).toBeNull();
         });
 
-        it('should keep the recovery code for administrators', async () => {
+        it('should keep the recovery for administrators', async () => {
             meService.me.set(getMe({ id: 'manager', permissions: ['identities:view', 'identities:manage'] }));
 
             await render();
 
             expect(labels()).toEqual(expect.arrayContaining(['Guardar', 'Eliminar']));
             expect(element.textContent).not.toContain('Generar código de recuperación');
+            expect(element.textContent).not.toContain('Enviar correo de recuperación');
         });
     });
 });

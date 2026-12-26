@@ -137,6 +137,9 @@
         "/api/admin/kratos/identities/{identityId}/recovery-code": {
             "$ref": "./kratos/identity/paths/identity-recovery-code.path.json"
         },
+        "/api/admin/kratos/identities/{identityId}/recovery-email": {
+            "$ref": "./kratos/identity/paths/identity-recovery-email.path.json"
+        },
         "/api/admin/kratos/identities/{identityId}/sessions": {
             "$ref": "./kratos/identity/paths/identity-sessions.path.json"
         },

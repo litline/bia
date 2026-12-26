@@ -1,0 +1,2 @@
+{{- $en := or (regexMatch "[?&]lang=en(&|$)" .RequestURL) (eq (toString .TransientPayload.lang) "en") -}}
+{{ .RecoveryCode }} {{ if $en }}is the code to recover your account{{ else }}es el código para recuperar tu cuenta{{ end }}

@@ -4,6 +4,7 @@ import {
     IIdentitiesController,
     IIdentityController,
     IIdentityRecoveryCodeController,
+    IIdentityRecoveryEmailController,
     IIdentityService,
     IIdentitySessionsController,
 } from './interfaces';
@@ -14,6 +15,7 @@ import {
     IdentitiesController,
     IdentityController,
     IdentityRecoveryCodeController,
+    IdentityRecoveryEmailController,
     IdentitySessionsController,
 } from './controllers';
 import { IdentityService } from './services/identity.service';
@@ -24,6 +26,9 @@ const identityModule = new ContainerModule(({ bind }) => {
     bind<IIdentityController>(IdentityTokens.IIdentityController).to(IdentityController);
     bind<IIdentityRecoveryCodeController>(IdentityTokens.IIdentityRecoveryCodeController).to(
         IdentityRecoveryCodeController,
+    );
+    bind<IIdentityRecoveryEmailController>(IdentityTokens.IIdentityRecoveryEmailController).to(
+        IdentityRecoveryEmailController,
     );
     bind<IIdentitySessionsController>(IdentityTokens.IIdentitySessionsController).to(IdentitySessionsController);
 });

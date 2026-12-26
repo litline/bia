@@ -73,8 +73,16 @@
                                 <section class="app-section">
                                     <h2>{{ 'admin.identity.access' | transloco }}</h2>
                                     <p class="app-muted">{{ 'admin.identity.recovery_hint' | transloco }}</p>
+                                    @if (sentTo(); as email) {
+                                        <p class="app-message app-message--success" role="status">
+                                            {{ 'admin.identity.recovery_sent' | transloco: { email } }}
+                                        </p>
+                                    }
                                     <div class="app-actions">
-                                        <button ll-button [disabled]="busy()" (click)="recover()">
+                                        <button ll-button [disabled]="busy()" (click)="sendRecovery()">
+                                            {{ 'admin.identity.recovery_email' | transloco }}
+                                        </button>
+                                        <button ll-button="text" [disabled]="busy()" (click)="recover()">
                                             {{ 'admin.identity.recovery' | transloco }}
                                         </button>
                                     </div>

@@ -25,6 +25,7 @@ export type { MessageStatus } from './types/kratos/message-status.type';
 export type { Message } from './types/kratos/message.type';
 export type { MessagesQuery } from './types/kratos/messages-query.type';
 export type { RecoveryCode } from './types/kratos/recovery-code.type';
+export type { RecoveryEmail } from './types/kratos/recovery-email.type';
 export type { SessionPage } from './types/kratos/session-page.type';
 export type { Session } from './types/kratos/session.type';
 export type { SessionsQuery } from './types/kratos/sessions-query.type';

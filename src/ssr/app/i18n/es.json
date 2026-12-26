@@ -305,7 +305,9 @@
             "saved": "Cambios guardados.",
             "access": "Acceso",
             "recovery": "Generar código de recuperación",
-            "recovery_hint": "Crea un código de un solo uso para que el usuario elija una contraseña nueva.",
+            "recovery_email": "Enviar correo de recuperación",
+            "recovery_hint": "El usuario recibe un código de un solo uso para volver a entrar y elegir una contraseña nueva. Si no puede leer su correo, genera el código y dáselo tú.",
+            "recovery_sent": "Correo de recuperación enviado a {{email}}.",
             "sessions": "Sesiones",
             "revoke_all": "Cerrar todas",
             "revoke_all_confirm": "Se cerrarán todas las sesiones de {{name}}. Tendrá que volver a iniciar sesión.",
@@ -325,7 +327,7 @@
             "title": "Crear identidad",
             "schema": "Esquema",
             "submit": "Crear identidad",
-            "hint": "Se crea sin contraseña. Genera después un código de recuperación para que el usuario elija la suya."
+            "hint": "Se crea sin contraseña. Envíale después un correo de recuperación para que elija la suya."
         },
         "recovery": {
             "title": "Código de recuperación",

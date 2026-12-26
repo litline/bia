@@ -27,6 +27,7 @@ import { IdentityTokens } from '../identity.tokens';
 import {
     IIdentityController,
     IIdentityRecoveryCodeController,
+    IIdentityRecoveryEmailController,
     IIdentityService,
     IIdentitySessionsController,
 } from '../interfaces';
@@ -46,6 +47,8 @@ export class IdentityController implements IIdentityController {
         @inject(IdentityTokens.IIdentityService) private readonly identityService: IIdentityService,
         @inject(IdentityTokens.IIdentityRecoveryCodeController)
         readonly identityRecoveryCodeController: IIdentityRecoveryCodeController,
+        @inject(IdentityTokens.IIdentityRecoveryEmailController)
+        readonly identityRecoveryEmailController: IIdentityRecoveryEmailController,
         @inject(IdentityTokens.IIdentitySessionsController)
         readonly identitySessionsController: IIdentitySessionsController,
         @inject(AuthTokens.IValidateTarget) readonly validateTarget: IHTTPMiddleware,
@@ -80,7 +83,11 @@ export class IdentityController implements IIdentityController {
                 },
             },
         ];
-        this.subControllers = [identityRecoveryCodeController, identitySessionsController];
+        this.subControllers = [
+            identityRecoveryCodeController,
+            identityRecoveryEmailController,
+            identitySessionsController,
+        ];
     }
 
     /** Administrators can not lock themselves out */

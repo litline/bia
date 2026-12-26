@@ -102,6 +102,8 @@ identity:
           url: file:///etc/ory/identity.schema.json
 
 courier:
+    # Only the recovery email, which needs a link when an administrator sends it (docs/deploy.md)
+    template_override_path: /etc/ory/courier
     smtp:
         connection_uri: smtp://mailpit:1025/?disable_starttls=true
         from_address: no-reply@localhost
