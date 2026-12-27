@@ -18,6 +18,7 @@
 </p>
 
 <p align="center">
+  <a href="https://litline.dev/en/bia/"><b>Website</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="https://litline.github.io/bia/en/"><b>Guides</b></a> ·
   <a href="docs/architecture.md"><b>Architecture</b></a> ·
@@ -193,5 +194,5 @@ Ory, Kratos, Hydra, Keto and Oathkeeper are names of their owner, used here only
 
 <p align="center">
   <img alt="" src="assets/logo-mark.svg" width="48"><br>
-  <sub>Built with <a href="https://github.com/litline/design">Litline</a>. Bia is an independent project, not affiliated with Ory.</sub>
+  <sub>Bia is part of <a href="https://litline.dev/en/">Litline</a>, and built with <a href="https://github.com/litline/design">its components</a>. It is an independent project, not affiliated with Ory.</sub>
 </p>
