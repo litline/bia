@@ -125,6 +125,29 @@ Role:bia/support#members_user@<identity id>            who has the profile
 - `clients`, `keys` and `trusted-issuers` do not open the administration, but they do affect the applications that trust Hydra: a client can skip the consent, and a trusted issuer can ask for tokens of other users.
 - **In the code**, each route says its `permission`, or several when any of them is enough (`IHTTPRoute`), and `AdminController` checks it. A route that does not say it is only for administrators. `GET /api/me` answers the list, and the screens use it (`MeService.can`) to hide what is not allowed.
 
+## Permissions of other applications
+
+`/api/applications/<app>` lets any application give its own permissions from its own screens, with the session of who is using it. The application needs to be in `ALLOWED_ORIGINS`, and nobody needs a permission of Bia. It is the same model as the administration of Bia, for `Application:<app>`:
+
+```
+Application:shop#app.use@Role:shop/seller#             a profile: enter the shop...
+Resource:shop/orders#editors_role@Role:shop/seller#    ...and manage its orders
+Role:shop/seller#members_user@<identity id>            who has it
+```
+
+| Route                              | What it does                                    | Who                            |
+| ---------------------------------- | ----------------------------------------------- | ------------------------------ |
+| `GET members`                      | Who has some profile, with its email            | `configure` or `manageMembers` |
+| `GET identities?search=`           | Search accounts: only id and email or username  | `configure` or `manageMembers` |
+| `PUT members/<identity id>`        | Every profile someone will have                 | `configure` or `manageMembers` |
+| `PUT` and `DELETE profiles/<name>` | What a profile gives, on the application and on its areas (`view`, `manage`, `grant`) | `configure` |
+
+- **The areas belong to the application**: Bia does not know which ones there are, and stores the ones it is told. The application reads them in Keto, like any other permission.
+- **Nobody gives or takes what it does not have** (403): who only has `manageMembers` is checked against everything the profiles give, also the ones the person already had.
+- **There is always an administrator** (409): whoever has `configure` thanks to a profile can not leave itself out, nor delete that profile.
+- **What a profile gives outside of its application** is only for administrators of Bia: administrating the shop must not be a way to get into something else.
+- Administrators of Bia can do everything. The accesses of Bia are not here: they have their own rules.
+
 ## Try OAuth2 locally
 
 With `ory:up` and `start` running and an account created, register a client in the local Hydra and start a flow in the browser:

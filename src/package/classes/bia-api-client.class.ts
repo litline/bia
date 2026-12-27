@@ -8,6 +8,9 @@ import type { Access } from '../types/access/access.type';
 import type { AccessIdentity } from '../types/access/access-identity.type';
 import type { AccessProfileSave } from '../types/access/access-profile-save.type';
 import type { AccessUpdate } from '../types/access/access-update.type';
+import type { ApplicationMember } from '../types/applications/application-member.type';
+import type { ApplicationMemberSave } from '../types/applications/application-member-save.type';
+import type { ApplicationProfileSave } from '../types/applications/application-profile-save.type';
 import type { Flow } from '../types/kratos/flow.type';
 import type { FlowError } from '../types/kratos/flow-error.type';
 import type { FlowType } from '../types/kratos/flow-type.type';
@@ -388,5 +391,45 @@ export class BiaApiClient {
                     this.client.DELETE('/api/admin/access/profiles/{profile}', { params: { path: { profile } } }),
                 ),
         },
+    };
+
+    /**
+     * Permissions of another application, for its own screens. For whoever administrates it or can manage who uses it:
+     * nothing of Bia is needed
+     */
+    public applications = {
+        /** Whoever has some profile */
+        members: (application: string) =>
+            this.unwrap<ApplicationMember[]>(
+                this.client.GET('/api/applications/{application}/members', { params: { path: { application } } }),
+            ),
+        search: (application: string, search: string) =>
+            this.unwrap<AccessIdentity[]>(
+                this.client.GET('/api/applications/{application}/identities', {
+                    params: { path: { application }, query: { search } },
+                }),
+            ),
+        /** With every profile it will have */
+        saveMember: (application: string, identityId: string, body: ApplicationMemberSave) =>
+            this.unwrap<void>(
+                this.client.PUT('/api/applications/{application}/members/{identityId}', {
+                    params: { path: { application, identityId } },
+                    body,
+                }),
+            ),
+        /** Creates it or replaces what it gives */
+        saveProfile: (application: string, profile: string, body: ApplicationProfileSave) =>
+            this.unwrap<void>(
+                this.client.PUT('/api/applications/{application}/profiles/{profile}', {
+                    params: { path: { application, profile } },
+                    body,
+                }),
+            ),
+        deleteProfile: (application: string, profile: string) =>
+            this.unwrap<void>(
+                this.client.DELETE('/api/applications/{application}/profiles/{profile}', {
+                    params: { path: { application, profile } },
+                }),
+            ),
     };
 }

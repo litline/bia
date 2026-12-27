@@ -1,0 +1,22 @@
+{
+    "type": "object",
+    "required": [
+        "id",
+        "profiles"
+    ],
+    "properties": {
+        "id": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string",
+            "description": "Email or username. Missing when Kratos does not know the id"
+        },
+        "profiles": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        }
+    }
+}

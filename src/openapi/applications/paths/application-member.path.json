@@ -1,0 +1,68 @@
+{
+    "parameters": [
+        {
+            "name": "application",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            },
+            "description": "Object of `Application` in Keto. Not the one of Bia"
+        },
+        {
+            "name": "identityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+                "type": "string",
+                "format": "uuid"
+            }
+        }
+    ],
+    "put": {
+        "tags": [
+            "Applications"
+        ],
+        "operationId": "saveApplicationMember",
+        "summary": "Change the profiles of someone. Whoever is not an administrator only gives and takes the ones that do not have more than it has",
+        "security": [
+            {
+                "sessionCookie": []
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "../requests/application-member-save.request.json"
+                    }
+                }
+            }
+        },
+        "responses": {
+            "204": {
+                "description": "Changed"
+            },
+            "400": {
+                "$ref": "../../common/responses/bad-request.response.json"
+            },
+            "401": {
+                "$ref": "../../common/responses/unauthorized.response.json"
+            },
+            "403": {
+                "$ref": "../../common/responses/forbidden.response.json"
+            },
+            "404": {
+                "$ref": "../../common/responses/not-found.response.json"
+            },
+            "409": {
+                "$ref": "../../common/responses/conflict-error.response.json"
+            },
+            "500": {
+                "$ref": "../../common/responses/internal-server-error.response.json"
+            }
+        }
+    }
+}

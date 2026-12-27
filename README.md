@@ -91,6 +91,8 @@ New to Ory or to Bia? The **[guides](https://litline.github.io/bia/en/)** explai
   permission checks and expand trees, with ids resolved to emails.
 - **Safe by default.** Passwords go straight to Kratos and never through Bia. Administrators are a permission
   in Keto, checked on every request, and each area can be granted apart, to view or to manage.
+- **Permissions for your applications too.** Any of them can give its own profiles from its own screens, through the
+  API: nobody can give more than what they have.
 - **Not only for administrators.** Give each section to whoever needs it, by person or by profile, from a screen
   without tuples, and let someone responsible for a section decide who else gets in.
 - **Accountable.** Every change and every look at sensitive data is written with who, when and from where, as JSON

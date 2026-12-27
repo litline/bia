@@ -40,6 +40,8 @@ import {
 } from './kratos/self-service';
 // Access
 import { accessModule } from './access';
+// Applications
+import { applicationsModule, ApplicationsTokens, IApplicationsController } from './applications';
 // Admin
 import { adminModule, AdminTokens, IAdminController } from './admin';
 
@@ -58,6 +60,7 @@ appContainer.load(
     ...hydraModules,
     ...ketoModules,
     accessModule,
+    applicationsModule,
     adminModule,
 );
 
@@ -76,6 +79,7 @@ const flowController = appContainer.get<IFlowController>(SelfServiceTokens.IFlow
 const flowErrorController = appContainer.get<IFlowErrorController>(SelfServiceTokens.IFlowErrorController);
 const selfServiceController = appContainer.get<ISelfServiceController>(SelfServiceTokens.ISelfServiceController);
 const adminController = appContainer.get<IAdminController>(AdminTokens.IAdminController);
+const applicationsController = appContainer.get<IApplicationsController>(ApplicationsTokens.IApplicationsController);
 const oauth2FlowController = appContainer.get<IOAuth2FlowController>(FlowTokens.IOAuth2FlowController);
 const oauth2PageController = appContainer.get<IOAuth2PageController>(FlowTokens.IOAuth2PageController);
 
@@ -92,6 +96,7 @@ const controllers: IHTTPController[] = [
     flowController,
     flowErrorController,
     adminController,
+    applicationsController,
     oauth2FlowController,
     oauth2PageController,
     selfServiceController,

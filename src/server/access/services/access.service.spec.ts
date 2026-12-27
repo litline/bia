@@ -1,8 +1,7 @@
 import { getIdentity } from '@mocks/identity.mock';
 import { getIdentityService } from '@mocks/identity-service.mock';
+import { answerTuples } from '@mocks/keto-memory.mock';
 import { getRelationTupleService } from '@mocks/keto-service.mock';
-
-import { RelationTuple, RelationTuplesQuery } from '../../../package';
 
 import { parseTuple } from '../../../ssr/app/admin/keto/functions/parse-tuple.function';
 import { tupleText } from '../../../ssr/app/admin/keto/functions/tuple-text.function';
@@ -19,31 +18,7 @@ describe('AccessService', () => {
     const identityService = getIdentityService();
     const service = new AccessService({ ketoApplication: 'bia' }, tupleService, identityService);
 
-    /** Keto with some tuples, one per page */
-    const answer = (...texts: string[]) => {
-        const tuples = texts.map((text) => parseTuple(text)!);
-
-        tupleService.list.mockImplementation(async ({ pageToken, ...query }: RelationTuplesQuery) => {
-            const matches = (tuple: RelationTuple) => {
-                const { subjectSet, ...rest } = tuple;
-                const fields: Record<string, unknown> = {
-                    ...rest,
-                    subjectSetNamespace: subjectSet?.namespace,
-                    subjectSetObject: subjectSet?.object,
-                    subjectSetRelation: subjectSet?.relation,
-                };
-
-                return Object.entries(query).every(([name, value]) => value === undefined || fields[name] === value);
-            };
-            const found = tuples.filter(matches);
-            const index = Number(pageToken ?? 0);
-
-            return {
-                data: found.slice(index, index + 1),
-                nextPageToken: index + 1 < found.length ? `${index + 1}` : undefined,
-            };
-        });
-    };
+    const answer = (...texts: string[]) => answerTuples(tupleService, ...texts);
     const texts = (plan: Awaited<ReturnType<AccessService['planIdentity']>>) =>
         plan.map(({ action, tuple }) => `${action} ${tupleText(tuple)}`).sort();
 

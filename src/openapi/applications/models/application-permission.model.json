@@ -1,0 +1,10 @@
+{
+    "type": "string",
+    "description": "Permission on the whole application: `use` it, `configure` it (administrate it), `manageMembers` (give and take profiles) or `audit` it",
+    "enum": [
+        "use",
+        "configure",
+        "manageMembers",
+        "audit"
+    ]
+}

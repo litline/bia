@@ -81,6 +81,10 @@
             "description": "Who can use each area of this administration"
         },
         {
+            "name": "Applications",
+            "description": "Permissions of the other applications of Keto, for their own screens"
+        },
+        {
             "name": "Crosscutting",
             "description": "Operation related to a crosscutting actions"
         }
@@ -223,6 +227,18 @@
         },
         "/health-check": {
             "$ref": "./crosscutting/health-check/paths/health-check.path.json"
+        },
+        "/api/applications/{application}/members": {
+            "$ref": "./applications/paths/application-members.path.json"
+        },
+        "/api/applications/{application}/members/{identityId}": {
+            "$ref": "./applications/paths/application-member.path.json"
+        },
+        "/api/applications/{application}/identities": {
+            "$ref": "./applications/paths/application-identities.path.json"
+        },
+        "/api/applications/{application}/profiles/{profile}": {
+            "$ref": "./applications/paths/application-profile.path.json"
         }
     },
     "components": {

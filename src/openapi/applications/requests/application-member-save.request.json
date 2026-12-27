@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "required": [
+        "profiles"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "profiles": {
+            "type": "array",
+            "description": "Every profile it will have: the missing ones are taken away",
+            "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            }
+        }
+    }
+}

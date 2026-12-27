@@ -5,12 +5,10 @@ import {
     AccessArea,
     AccessAreaName,
     AccessHolder,
-    AccessIdentity,
     AccessLevel,
     AccessLevels,
     AccessProfile,
     AccessUpdate,
-    Identity,
     RelationTuple,
     RelationTuplePatch,
     RelationTuplesQuery,
@@ -18,19 +16,18 @@ import {
 
 import { CommonTokens, IEnvironmentService } from '../../crosscutting/common';
 import { RelationTupleTokens } from '../../keto/relation-tuple';
+import { listAll } from '../../keto/relation-tuple/functions/list-all.function';
 import { IRelationTupleService } from '../../keto/relation-tuple/interfaces';
 import { IdentityTokens } from '../../kratos/identity';
 import { IIdentityService } from '../../kratos/identity/interfaces';
 
 import { AREAS, LEVEL_RELATIONS } from '../consts/areas.const';
 import { UnknownProfileError } from '../errors/unknown-profile.error';
+import { nameIdentities } from '../functions/name-identities.function';
 import { planLevel } from '../functions/plan-level.function';
+import { toAccessIdentity } from '../functions/to-access-identity.function';
 import { toHolder } from '../functions/to-holder.function';
 import { IAccessService } from '../interfaces';
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-/** Most identities Kratos is asked for in one call */
-const BATCH_SIZE = 100;
 
 const LEVELS = Object.entries(LEVEL_RELATIONS) as [AccessLevel, string][];
 
@@ -66,7 +63,7 @@ export class AccessService implements IAccessService {
     public async search(search: string) {
         const { data } = await this.identityService.list({ search });
 
-        return data.map((identity) => this.toAccessIdentity(identity));
+        return data.map((identity) => toAccessIdentity(identity));
     }
 
     public async planIdentity(identityId: string, { levels = {}, profiles }: AccessUpdate) {
@@ -136,18 +133,8 @@ export class AccessService implements IAccessService {
         return this.all({ subjectSetNamespace: namespace, subjectSetObject: object, subjectSetRelation: relation });
     }
 
-    /** Tuples of every page */
-    private async all(query: RelationTuplesQuery) {
-        const tuples: RelationTuple[] = [];
-        let pageToken: string | undefined;
-
-        do {
-            const page = await this.relationTupleService.list({ ...query, pageToken });
-            tuples.push(...page.data);
-            pageToken = page.nextPageToken;
-        } while (pageToken);
-
-        return tuples;
+    private all(query: RelationTuplesQuery) {
+        return listAll(this.relationTupleService, query);
     }
 
     private async planProfiles(identityId: string, wanted: string[]): Promise<RelationTuplePatch> {
@@ -254,28 +241,16 @@ export class AccessService implements IAccessService {
         return toHolder(this.environment.ketoApplication, tuple);
     }
 
-    private toAccessIdentity({ id, traits }: Pick<Identity, 'id' | 'traits'>): AccessIdentity {
-        const name = traits['email'] ?? traits['username'];
-
-        return { id, name: typeof name === 'string' ? name : undefined };
-    }
-
     /** Keto lets the same tuple be written twice */
     private unique<T>(values: T[]): T[] {
         return [...new Map(values.map((value) => [JSON.stringify(value), value])).values()];
     }
 
-    /** Keto only knows ids */
     private async nameIdentities(holders: AccessHolder[]) {
         const identities = holders.flatMap(({ identity }) => identity ?? []);
-        // Service accounts are not in Kratos, which rejects what is not a UUID
-        const ids = [...new Set(identities.map(({ id }) => id))].filter((id) => UUID.test(id));
-        const batches = Array.from({ length: Math.ceil(ids.length / BATCH_SIZE) }, (_, index) =>
-            ids.slice(index * BATCH_SIZE, (index + 1) * BATCH_SIZE),
-        );
-        const pages = await Promise.all(batches.map((batch) => this.identityService.list({ ids: batch })));
-        const names = new Map(
-            pages.flatMap(({ data }) => data.map((identity) => [identity.id, this.toAccessIdentity(identity).name])),
+        const names = await nameIdentities(
+            this.identityService,
+            identities.map(({ id }) => id),
         );
 
         identities.forEach((identity) => (identity.name = names.get(identity.id)));

@@ -52,6 +52,32 @@ describe('BiaApiClient', () => {
         });
     });
 
+    it('should change the permissions of another application', async () => {
+        const { applications } = new BiaApiClient(BASE_URL);
+        const last = () => `${lastRequest().method} ${lastRequest().url.replace(BASE_URL, '')}`;
+
+        answer(200, []);
+        await applications.members('shop');
+        expect(last()).toBe('GET /api/applications/shop/members');
+
+        answer(200, []);
+        await applications.search('shop', 'ada');
+        expect(last()).toBe('GET /api/applications/shop/identities?search=ada');
+
+        answer(204);
+        await applications.saveMember('shop', 'ada', { profiles: ['seller'] });
+        expect(last()).toBe('PUT /api/applications/shop/members/ada');
+        await expect(lastRequest().json()).resolves.toStrictEqual({ profiles: ['seller'] });
+
+        answer(204);
+        await applications.saveProfile('shop', 'seller', { permissions: ['use'], levels: { orders: 'view' } });
+        expect(last()).toBe('PUT /api/applications/shop/profiles/seller');
+
+        answer(204);
+        await applications.deleteProfile('shop', 'seller');
+        expect(last()).toBe('DELETE /api/applications/shop/profiles/seller');
+    });
+
     describe('BiaApiClient session', () => {
         it('should let the browser send its cookie, also to another subdomain', async () => {
             answer(200, getMe());

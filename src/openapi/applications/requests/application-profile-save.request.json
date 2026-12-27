@@ -1,0 +1,29 @@
+{
+    "type": "object",
+    "required": [
+        "permissions",
+        "levels"
+    ],
+    "additionalProperties": false,
+    "properties": {
+        "permissions": {
+            "type": "array",
+            "items": {
+                "$ref": "../models/application-permission.model.json"
+            }
+        },
+        "levels": {
+            "type": "object",
+            "description": "Level in each area of the application, by its name. The areas that are not named are taken away",
+            "additionalProperties": {
+                "type": "string",
+                "enum": [
+                    "none",
+                    "view",
+                    "manage",
+                    "grant"
+                ]
+            }
+        }
+    }
+}

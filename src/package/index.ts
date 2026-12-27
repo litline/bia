@@ -80,3 +80,7 @@ export type { AccessLevels } from './types/access/access-levels.type';
 export type { AccessProfile } from './types/access/access-profile.type';
 export type { AccessUpdate } from './types/access/access-update.type';
 export type { AccessProfileSave } from './types/access/access-profile-save.type';
+export type { ApplicationMember } from './types/applications/application-member.type';
+export type { ApplicationMemberSave } from './types/applications/application-member-save.type';
+export type { ApplicationPermission } from './types/applications/application-permission.type';
+export type { ApplicationProfileSave } from './types/applications/application-profile-save.type';
